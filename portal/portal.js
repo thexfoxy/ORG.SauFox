@@ -1,4 +1,4 @@
-// SauFox customer portal (portal.saufoxentertainment.ir).
+// GRIFFIN FOX customer portal (portal.saufoxentertainment.ir).
 //
 // A separate site on its own subdomain, on the same Supabase project as the
 // main site, so tickets, orders and rules are shared (see the main repo's
@@ -34,9 +34,9 @@ const store = {
 const LANG = document.documentElement.lang === "fa" ? "fa" : "en";
 const FA = {
   "Customer portal": "پرتال مشتریان",
-  "Customer portal · SauFox Entertainment": "پرتال مشتریان · ساوفاکس اینترتینمنت",
+  "Customer portal · GRIFFIN FOX": "پرتال مشتریان · گریفین فاکس",
   "Your tickets, orders and help, in one place.": "تیکت‌ها، سفارش‌ها و راهنما، همه در یک‌جا.",
-  "Sign in with your SauFox account": "ورود با حساب ساوفاکس",
+  "Sign in with your GRIFFIN FOX account": "ورود با حساب گریفین فاکس",
   "No account yet?": "هنوز حساب ندارید؟",
   "Create one": "بسازید",
   "Signing you in…": "در حال ورود…",
@@ -141,7 +141,7 @@ const FA = {
   "Open a ticket": "باز کردن تیکت",
   Member: "کاربر",
   "Support desk": "میز پشتیبانی",
-  "Reply as SauFox Entertainment…": "پاسخ به‌عنوان ساوفاکس…",
+  "Reply as GRIFFIN FOX…": "پاسخ به‌عنوان گریفین فاکس…",
   Reopen: "باز کردن دوباره",
   "Closed. A reply opens it again.": "بسته شده. با پاسخ دادن دوباره باز می‌شود.",
   Back: "بازگشت",
@@ -239,7 +239,7 @@ const icon = (name) => {
   return svg;
 };
 
-document.title = t("Customer portal · SauFox Entertainment");
+document.title = t("Customer portal · GRIFFIN FOX");
 const app = document.getElementById("app");
 const db = window.supabase
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -361,9 +361,9 @@ const signInScreen = (problem = "") => {
       h("div.aurora", { "aria-hidden": "true" }, h("i"), h("i"), h("i")),
       h(
         "div.gate__card.glow",
-        h("img.gate__logo", { src: "assets/logo.webp", alt: "SauFox", width: 96, height: 107 }),
+        h("img.gate__logo", { src: "assets/logo.webp?v=griffin-fox", alt: "GRIFFIN FOX", width: 96, height: 100 }),
         h("p.gate__kicker", t("Customer portal")),
-        h("h1.gate__title", "SauFox Entertainment"),
+        h("h1.gate__title", "GRIFFIN FOX"),
         h("p.gate__lead", t("Your tickets, orders and help, in one place.")),
         problem ? h("p.gate__problem", { role: "alert" }, problem) : null,
         h(
@@ -373,7 +373,7 @@ const signInScreen = (problem = "") => {
             // Back to the page they asked for (say a ticket from an email).
             onclick: () => store.set("after", /^#\/./.test(location.hash) ? location.hash : null),
           },
-          t("Sign in with your SauFox account")
+          t("Sign in with your GRIFFIN FOX account")
         ),
         h("p.gate__alt", `${t("No account yet?")} `, h("a", { href: `${MAIN}/login#signup` }, t("Create one"))),
         langToggle()
@@ -439,7 +439,7 @@ const shell = () => {
         h(
           "a.side__brand",
           { href: "#/" },
-          h("img", { src: "assets/wordmark.webp", alt: "SauFox", width: 1012, height: 360 }),
+          h("img", { src: "assets/wordmark.webp?v=griffin-fox", alt: "GRIFFIN FOX", width: 743, height: 225 }),
           h("span", t("Customer portal"))
         ),
         h(
@@ -469,7 +469,7 @@ const shell = () => {
           h("p.top__where", { id: "where" }),
           h(
             "div.top__me",
-            h("img.top__avatar", { src: me.avatar || "assets/avatar-default.svg", alt: "", onerror: (e) => (e.target.src = "assets/avatar-default.svg") }),
+            h("img.top__avatar", { src: me.avatar || "assets/avatar-default.webp", alt: "", onerror: (e) => (e.target.src = "assets/avatar-default.webp") }),
             h("span.top__name", { translate: "no" }, me.name),
             h(
               "button.top__out",
@@ -555,7 +555,7 @@ const unreadCount = async () => {
   if (me.admin) {
     const { count: desk } = await db.from("tickets").select("id", { count: "exact", head: true }).eq("studio_unread", true);
     show(document.querySelector(".side__count--desk"), desk);
-    document.title = (desk ? `(${digits(desk)}) ` : "") + t("Customer portal · SauFox Entertainment");
+    document.title = (desk ? `(${digits(desk)}) ` : "") + t("Customer portal · GRIFFIN FOX");
   }
 };
 const badge = (status, desk) => h(`span.badge.badge--${status}`, t((desk ? DESK_STATUS : STATUS)[status]));
@@ -818,12 +818,12 @@ const drawMessages = async (list, messages, staffSide, links) => {
         { dataset: { id: m.id } },
         !mine && last
           ? m.staff
-            ? h("img.bubble__face", { src: "assets/logo.webp", alt: "" })
+            ? h("img.bubble__face", { src: "assets/logo.webp?v=griffin-fox", alt: "" })
             : h("span.bubble__face.bubble__face--text", initials(m.author_name))
           : h("span.bubble__gap"),
         h(
           "div.bubble__box",
-          !mine && (i === 0 || messages[i - 1].staff !== m.staff) ? h("strong.bubble__who", { translate: "no" }, m.staff ? "SauFox Entertainment" : m.author_name || t("Member")) : null,
+          !mine && (i === 0 || messages[i - 1].staff !== m.staff) ? h("strong.bubble__who", { translate: "no" }, m.staff ? "GRIFFIN FOX" : m.author_name || t("Member")) : null,
           h("p.bubble__text", { dir: "auto", translate: "no" }, m.body),
           url
             ? h(
@@ -880,7 +880,7 @@ const chat = (root, ticket, { staffSide, onChange }) => {
     maxLength: 5000,
     autocomplete: "off",
     dir: "auto",
-    placeholder: t(staffSide ? "Reply as SauFox Entertainment…" : "Write your reply…"),
+    placeholder: t(staffSide ? "Reply as GRIFFIN FOX…" : "Write your reply…"),
   });
   const fileInput = h("input", { type: "file", accept: TYPES.join(","), hidden: true });
   const fileName = h("span.chat__file-name");
@@ -1211,7 +1211,7 @@ views.desk = async (view, params, id) => {
         },
       });
   } else {
-    pane.replaceChildren(h("div.desk__empty", h("img", { src: "assets/logo.webp", alt: "" }), h("p", t("Pick a conversation."))));
+    pane.replaceChildren(h("div.desk__empty", h("img", { src: "assets/logo.webp?v=griffin-fox", alt: "" }), h("p", t("Pick a conversation."))));
     reveal(pane.firstChild.children, { delay: 200, step: 90 });
   }
 

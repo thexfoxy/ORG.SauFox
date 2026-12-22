@@ -1,15 +1,21 @@
 /* ==========================================================================
-   SauFox Entertainment — base styles
+   GRIFFIN FOX — base styles
    Flat, minimal, dark. No gradients, no neon.
    ========================================================================== */
 
 /* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
 
 @font-face {
-  font-family: "Great Vibes";
-  src: url("../assets/fonts/great-vibes.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-700.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -41,13 +47,13 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  --bg: #0f0f11;
-  --surface: #18181b;
-  --surface-2: #202024;
+  --bg: #0d0e0f;
+  --surface: #202326;
+  --surface-2: #292d31;
   --line: rgba(255, 255, 255, 0.08);
-  --text: #f5f3ef;
-  --muted: #8e8c95;
-  --accent: #ff7a1a;
+  --text: #f5f3ed;
+  --muted: #a3a6a9;
+  --accent: #f2693d;
   --iron: #9aa1a9;
   --iron-metal: linear-gradient(115deg, #8a9098 0%, #4d5258 24%, #aab0b7 46%, #5a5f66 68%, #7c8289 86%, #9ea4ab 100%);
   --gold: #e6b84a;
@@ -55,8 +61,8 @@
   --titanium: #c3ccd5;
   --titanium-metal: linear-gradient(115deg, #f1f4f7 0%, #b3bdc7 22%, #7b8793 42%, #dfe5ea 60%, #939eaa 80%, #eef2f5 100%);
 
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-logo: "Great Vibes", cursive;
+  --font-body: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Barlow Condensed", sans-serif;
   --font-action: "Barlow Condensed", "Arial Narrow", sans-serif;
 
   --radius: 10px;
@@ -198,13 +204,13 @@ a {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 122, 26, 0.12) 18%,
-    rgba(255, 122, 26, 0.45) 34%,
-    #ffb070 44%,
+    rgba(242, 105, 61, 0.12) 18%,
+    rgba(242, 105, 61, 0.45) 34%,
+    #ff976f 44%,
     #fff3e6 50%,
-    #ffb070 56%,
-    rgba(255, 122, 26, 0.45) 66%,
-    rgba(255, 122, 26, 0.12) 82%,
+    #ff976f 56%,
+    rgba(242, 105, 61, 0.45) 66%,
+    rgba(242, 105, 61, 0.12) 82%,
     transparent 100%
   );
 }
@@ -213,13 +219,13 @@ a {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(255, 122, 26, 0.12) 18%,
-    rgba(255, 122, 26, 0.45) 34%,
-    #ffb070 44%,
+    rgba(242, 105, 61, 0.12) 18%,
+    rgba(242, 105, 61, 0.45) 34%,
+    #ff976f 44%,
     #fff3e6 50%,
-    #ffb070 56%,
-    rgba(255, 122, 26, 0.45) 66%,
-    rgba(255, 122, 26, 0.12) 82%,
+    #ff976f 56%,
+    rgba(242, 105, 61, 0.45) 66%,
+    rgba(242, 105, 61, 0.12) 82%,
     transparent 100%
   );
 }
@@ -228,15 +234,15 @@ a {
 ::-webkit-scrollbar-thumb:active {
   background: linear-gradient(
     90deg,
-    rgba(255, 122, 26, 0.08) 0%,
-    rgba(255, 122, 26, 0.3) 18%,
+    rgba(242, 105, 61, 0.08) 0%,
+    rgba(242, 105, 61, 0.3) 18%,
     rgba(255, 140, 50, 0.7) 34%,
     #ffc795 44%,
     #ffffff 50%,
     #ffc795 56%,
     rgba(255, 140, 50, 0.7) 66%,
-    rgba(255, 122, 26, 0.3) 82%,
-    rgba(255, 122, 26, 0.08) 100%
+    rgba(242, 105, 61, 0.3) 82%,
+    rgba(242, 105, 61, 0.08) 100%
   );
 }
 
@@ -440,7 +446,7 @@ a {
 .cta:focus-visible {
   text-shadow:
     0 0 10px rgba(255, 190, 140, 0.7),
-    0 0 24px rgba(255, 122, 26, 0.45);
+    0 0 24px rgba(242, 105, 61, 0.45);
   transition-delay: 0.55s;
 }
 
@@ -1440,7 +1446,7 @@ main {
 
 .plan__name {
   margin: 0;
-  font: 400 clamp(44px, 4.4vw, 64px)/1 var(--font-logo);
+  font: 700 clamp(44px, 4.4vw, 64px)/1 var(--font-logo);
 }
 
 /* The script's swashes reach past the letters' box, and a text-clipped
@@ -1778,12 +1784,12 @@ main {
 }
 
 .login__brand {
-  font: 400 40px/1 var(--font-logo);
-  text-decoration: none;
+  display: inline-block;
 }
 
-.login__brand span {
-  color: var(--muted);
+.login__brand img {
+  width: clamp(160px, 26vw, 220px);
+  height: auto;
 }
 
 .auth {
@@ -1822,7 +1828,7 @@ main {
   border-radius: 50%;
   background: var(--bg);
   color: var(--accent);
-  font: 400 36px/1 var(--font-logo);
+  font: 700 36px/1 var(--font-logo);
   padding-top: 4px;
 }
 
@@ -2132,9 +2138,6 @@ main {
     --gap: 4px;
   }
 
-  .login__brand {
-    font-size: 32px;
-  }
 }
 
 @media (max-width: 420px) {
@@ -2171,7 +2174,7 @@ main.profile-page {
 
 .profile-head__name {
   margin: 0;
-  font: 400 clamp(40px, 4vw, 56px)/1 var(--font-logo);
+  font: 700 clamp(40px, 4vw, 56px)/1 var(--font-logo);
   overflow-wrap: anywhere;
 }
 
@@ -3286,7 +3289,7 @@ a.hero__panel {
 .site-footer {
   margin-top: 96px;
   border-top: 1px solid var(--line);
-  background: #0b0b0d;
+  background: #0d0e0f;
 }
 
 .site-footer__inner {
@@ -3314,7 +3317,7 @@ a.hero__panel {
   }
 }
 
-/* The studio's mark (assets/logo.webp: silver on a see-through
+/* The studio's mark (assets/logo.webp: white on a see-through
    background), sized by height so its tall shape stays whole. */
 .site-footer__logo {
   display: inline-block;
@@ -4162,7 +4165,7 @@ a.hero__panel {
 
 @keyframes admin-moved {
   from {
-    background: rgba(255, 122, 26, 0.18);
+    background: rgba(242, 105, 61, 0.18);
   }
 }
 
@@ -4488,9 +4491,9 @@ a.hero__panel {
 }
 
 :root[lang="fa"] {
-  --font-body: "Vazirmatn", "Inter", system-ui, sans-serif;
-  --font-action: "Vazirmatn", "Inter", system-ui, sans-serif;
-  --font-logo: "Great Vibes", "Vazirmatn", cursive;
+  --font-body: "Vazirmatn", "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-action: "Vazirmatn", "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-logo: "Vazirmatn", "Barlow Condensed", sans-serif;
 }
 
 /* Persian has no italics, and letter spacing breaks its joined letters. */
@@ -4572,7 +4575,7 @@ a.hero__panel {
   padding: 6px 12px;
   border: 0;
   border-radius: 999px;
-  font: 500 13px/1.2 "Vazirmatn", "Inter", system-ui, sans-serif;
+  font: 500 13px/1.2 "Vazirmatn", "Space Grotesk", "Inter", system-ui, sans-serif;
   color: var(--text);
   background: var(--surface-2);
   cursor: pointer;
@@ -4732,7 +4735,7 @@ a.hero__panel {
 
 .admin-badge.is-scheduled {
   color: var(--accent);
-  background: rgba(255, 122, 26, 0.14);
+  background: rgba(242, 105, 61, 0.14);
 }
 
 .admin-maintenance {
@@ -4813,13 +4816,12 @@ a.hero__panel {
 }
 
 .status-brand {
-  font: 400 32px/1 var(--font-logo);
-  color: var(--text);
-  text-decoration: none;
+  display: inline-block;
 }
 
-.status-brand span {
-  color: var(--muted);
+.status-brand img {
+  width: 160px;
+  height: auto;
 }
 
 .status {
@@ -4836,7 +4838,7 @@ a.hero__panel {
 
 .status__mark {
   margin: 0 0 6px;
-  font: 400 clamp(96px, 20vw, 168px)/1 var(--font-logo);
+  font: 700 clamp(64px, 16vw, 148px)/1 var(--font-logo);
   color: var(--accent);
   animation: fade-in 0.9s ease both;
 }
@@ -5046,7 +5048,7 @@ a.hero__panel {
   padding: 16px;
   border-radius: var(--radius);
   box-shadow: inset 0 0 0 1px var(--accent);
-  background: rgba(255, 122, 26, 0.06);
+  background: rgba(242, 105, 61, 0.06);
 }
 
 .checkout-pay svg {
@@ -5967,7 +5969,7 @@ a.hero__panel {
 }
 
 
-/* Beside the title, as on IMDb: "SauFox rating ★ 8.4/10 1.2K" and
+/* Beside the title, as on IMDb: "GRIFFIN FOX rating ★ 8.4/10 1.2K" and
    "Your rating ☆ Rate"; the second opens the ten-star box. */
 .title-rating {
   display: flex;
@@ -6484,7 +6486,7 @@ a.hero__panel {
 }
 
 .review--mine {
-  box-shadow: inset 0 0 0 1px rgba(255, 122, 26, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(242, 105, 61, 0.35);
 }
 
 .review__avatar {
@@ -6696,8 +6698,8 @@ a.hero__panel {
 
 .review__action[aria-pressed="true"] {
   color: var(--accent);
-  border-color: rgba(255, 122, 26, 0.45);
-  background: rgba(255, 122, 26, 0.08);
+  border-color: rgba(242, 105, 61, 0.45);
+  background: rgba(242, 105, 61, 0.08);
 }
 
 .review__action:disabled {
@@ -7447,7 +7449,7 @@ a.hero__panel {
   place-items: center;
   background: var(--surface-2);
   color: var(--text);
-  font: 400 22px/1 var(--font-logo);
+  font: 700 22px/1 var(--font-logo);
 }
 
 .checkout-summary__plan {
@@ -7750,8 +7752,8 @@ a.hero__panel {
 }
 
 .ticket-badge--open {
-  color: #ffb070;
-  background: rgba(255, 122, 26, 0.14);
+  color: #ff976f;
+  background: rgba(242, 105, 61, 0.14);
 }
 
 .ticket-badge--answered {
@@ -7933,7 +7935,7 @@ a.hero__panel {
 .ticket-msg--staff {
   justify-self: end;
   border-inline-end: 3px solid var(--accent);
-  background: linear-gradient(135deg, rgba(255, 122, 26, 0.08), var(--surface) 60%);
+  background: linear-gradient(135deg, rgba(242, 105, 61, 0.08), var(--surface) 60%);
 }
 
 .ticket-msg__head {
@@ -8027,7 +8029,7 @@ a.hero__panel {
 .admin-chip.is-on {
   border-color: var(--accent);
   color: var(--text);
-  background: rgba(255, 122, 26, 0.12);
+  background: rgba(242, 105, 61, 0.12);
 }
 
 .admin-support__list {
@@ -8132,20 +8134,20 @@ a.hero__panel {
   width: min(620px, calc(100vw - 32px));
   padding: 24px 22px 26px 24px;
   overflow: hidden;
-  border: 1px solid rgba(255, 122, 26, 0.22);
+  border: 1px solid rgba(242, 105, 61, 0.22);
   border-radius: 22px;
   color: var(--text);
   background:
-    radial-gradient(120% 90% at 0% 0%, rgba(255, 122, 26, 0.14), transparent 60%),
+    radial-gradient(120% 90% at 0% 0%, rgba(242, 105, 61, 0.14), transparent 60%),
     linear-gradient(180deg, rgb(28, 28, 32), rgb(15, 15, 18));
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px -10px rgba(255, 122, 26, 0.35);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px -10px rgba(242, 105, 61, 0.35);
   transform: translateX(-50%);
   animation: notice-in 0.8s cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
 
 [dir="rtl"] .portal-notice {
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(255, 122, 26, 0.14), transparent 60%),
+    radial-gradient(120% 90% at 100% 0%, rgba(242, 105, 61, 0.14), transparent 60%),
     linear-gradient(180deg, rgb(28, 28, 32), rgb(15, 15, 18));
 }
 
@@ -8176,7 +8178,7 @@ a.hero__panel {
   border-radius: 16px;
   color: #1a0d04;
   background: radial-gradient(circle at 30% 25%, #ffc08a, var(--accent) 55%, #d85a00);
-  box-shadow: 0 10px 26px rgba(255, 122, 26, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 26px rgba(242, 105, 61, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .portal-notice__mark svg {
@@ -8228,13 +8230,13 @@ a.hero__panel {
   color: #1a0d04;
   text-decoration: none;
   background: linear-gradient(135deg, #ff9a4a, var(--accent) 50%, #ff6a00);
-  box-shadow: 0 8px 22px rgba(255, 122, 26, 0.35);
+  box-shadow: 0 8px 22px rgba(242, 105, 61, 0.35);
   transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.35s ease;
 }
 
 .portal-notice__go:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(255, 122, 26, 0.5);
+  box-shadow: 0 12px 30px rgba(242, 105, 61, 0.5);
 }
 
 .portal-notice__x {
@@ -8655,15 +8657,15 @@ a.hero__panel {
   border-radius: 999px;
   background: transparent;
   color: var(--muted);
-  font: 600 12px/1.2 "Vazirmatn", "Inter", system-ui, sans-serif;
+  font: 600 12px/1.2 "Vazirmatn", "Space Grotesk", "Inter", system-ui, sans-serif;
   cursor: pointer;
   transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .lang-picker__option:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
 .lang-picker__option[aria-pressed="true"] {
   color: #ffae75;
-  background: rgba(255, 122, 26, 0.17);
-  border-color: rgba(255, 122, 26, 0.4);
+  background: rgba(242, 105, 61, 0.17);
+  border-color: rgba(242, 105, 61, 0.4);
 }
 .lang-picker__option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lang-picker--corner {
@@ -8688,10 +8690,10 @@ a.hero__panel {
   .site-header__account .cta {
     height: 38px;
     padding: 0 11px;
-    border: 1px solid rgba(255, 122, 26, 0.3);
+    border: 1px solid rgba(242, 105, 61, 0.3);
     border-radius: 14px;
-    background: rgba(255, 122, 26, 0.08);
-    font: 600 13px/1.2 "Vazirmatn", "Inter", system-ui, sans-serif;
+    background: rgba(242, 105, 61, 0.08);
+    font: 600 13px/1.2 "Vazirmatn", "Space Grotesk", "Inter", system-ui, sans-serif;
     justify-items: center;
   }
   .site-header__account .cta__line { display: none; }
@@ -8732,15 +8734,15 @@ a.hero__panel {
   border: 1px solid var(--line);
   border-radius: 22px;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 122, 26, 0.13), transparent 60%),
-    radial-gradient(120% 140% at 100% 100%, rgba(52, 230, 255, 0.07), transparent 60%),
+    radial-gradient(120% 140% at 0% 0%, rgba(242, 105, 61, 0.13), transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, rgba(245, 243, 237, 0.05), transparent 60%),
     var(--surface);
 }
 
 [dir="rtl"] .player {
   background:
-    radial-gradient(120% 140% at 100% 0%, rgba(255, 122, 26, 0.13), transparent 60%),
-    radial-gradient(120% 140% at 0% 100%, rgba(52, 230, 255, 0.07), transparent 60%),
+    radial-gradient(120% 140% at 100% 0%, rgba(242, 105, 61, 0.13), transparent 60%),
+    radial-gradient(120% 140% at 0% 100%, rgba(245, 243, 237, 0.05), transparent 60%),
     var(--surface);
 }
 
@@ -9042,7 +9044,7 @@ a.player__launcher:hover {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40% 60% at 20% 20%, rgba(255, 122, 26, 0.16), transparent 70%),
+    radial-gradient(40% 60% at 20% 20%, rgba(242, 105, 61, 0.16), transparent 70%),
     radial-gradient(35% 55% at 85% 10%, rgba(255, 90, 20, 0.1), transparent 70%);
 }
 
@@ -9055,15 +9057,15 @@ a.player__launcher:hover {
 }
 
 .checkout-summary {
-  border-color: rgba(255, 122, 26, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(255, 122, 26, 0.06), 0 30px 70px -30px rgba(255, 90, 0, 0.35);
+  border-color: rgba(242, 105, 61, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(242, 105, 61, 0.06), 0 30px 70px -30px rgba(217, 86, 51, 0.35);
 }
 
 .checkout-card__step {
   width: 30px;
   height: 30px;
   font-weight: 700;
-  background: radial-gradient(circle at 35% 30%, #ffb35e, #ff7a1a 60%, #d95600);
+  background: radial-gradient(circle at 35% 30%, #ffb35e, #f2693d 60%, #d95600);
   box-shadow: 0 6px 14px -4px rgba(255, 110, 10, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
@@ -9075,8 +9077,8 @@ a.player__launcher:hover {
 
 .checkout-pay {
   border-radius: 16px;
-  box-shadow: inset 0 0 0 1px rgba(255, 122, 26, 0.45), 0 10px 30px -18px rgba(255, 110, 10, 0.6);
-  background: linear-gradient(150deg, rgba(255, 122, 26, 0.12), rgba(255, 122, 26, 0.03));
+  box-shadow: inset 0 0 0 1px rgba(242, 105, 61, 0.45), 0 10px 30px -18px rgba(255, 110, 10, 0.6);
+  background: linear-gradient(150deg, rgba(242, 105, 61, 0.12), rgba(242, 105, 61, 0.03));
 }
 
 .checkout-summary__poster {
@@ -9086,8 +9088,8 @@ a.player__launcher:hover {
 
 .checkout-summary__total dd {
   font-size: 24px;
-  color: #ffb070;
-  text-shadow: 0 0 22px rgba(255, 122, 26, 0.35);
+  color: #ff976f;
+  text-shadow: 0 0 22px rgba(242, 105, 61, 0.35);
 }
 
 .checkout-summary .auth__submit {
@@ -9171,11 +9173,11 @@ a.player__launcher:hover {
   gap: 12px;
   width: min(100%, 520px);
   padding: 40px 30px 30px;
-  border: 1px solid rgba(255, 122, 26, 0.24);
+  border: 1px solid rgba(242, 105, 61, 0.24);
   border-radius: 28px;
   text-align: center;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 55%), var(--surface);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 90px -40px rgba(255, 90, 0, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 90px -40px rgba(217, 86, 51, 0.45);
   overflow: hidden;
   animation: receipt-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -9185,7 +9187,7 @@ a.player__launcher:hover {
   inset: -40% -20% auto;
   height: 70%;
   z-index: -1;
-  background: radial-gradient(50% 60% at 50% 50%, rgba(255, 122, 26, 0.28), transparent 70%);
+  background: radial-gradient(50% 60% at 50% 50%, rgba(242, 105, 61, 0.28), transparent 70%);
 }
 
 .checkout__done[data-state="failed"] .receipt {
@@ -9202,7 +9204,7 @@ a.player__launcher:hover {
   width: 88px;
   height: 88px;
   margin-bottom: 4px;
-  background: radial-gradient(circle at 35% 30%, #ffb35e, #ff7a1a 60%, #d95600);
+  background: radial-gradient(circle at 35% 30%, #ffb35e, #f2693d 60%, #d95600);
   box-shadow: 0 16px 34px -10px rgba(255, 110, 10, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   animation: tick-pop 0.7s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
@@ -9346,11 +9348,11 @@ a.player__launcher:hover {
   gap: 12px;
   width: min(100%, 380px);
   padding: 34px 26px;
-  border: 1px solid rgba(255, 122, 26, 0.25);
+  border: 1px solid rgba(242, 105, 61, 0.25);
   border-radius: 26px;
   text-align: center;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)), var(--surface);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 80px -30px rgba(255, 90, 0, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 40px 80px -30px rgba(217, 86, 51, 0.4);
   transform: translateY(10px) scale(0.98);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -9380,12 +9382,12 @@ a.player__launcher:hover {
 
 .bank-screen__ring circle {
   fill: none;
-  stroke: #ff7a1a;
+  stroke: #f2693d;
   stroke-width: 4;
   stroke-linecap: round;
   stroke-dasharray: 176;
   stroke-dashoffset: 120;
-  filter: drop-shadow(0 0 6px rgba(255, 122, 26, 0.9));
+  filter: drop-shadow(0 0 6px rgba(242, 105, 61, 0.9));
 }
 
 .bank-screen__lock {
@@ -9518,4 +9520,25 @@ a.player__launcher:hover {
 
 .title-button--buy.is-ordered .icon-done {
   display: block;
+}
+
+/* The griffin sits behind profile content at low contrast. */
+.profile-head,
+.player {
+  position: relative;
+  isolation: isolate;
+}
+.profile-head::before,
+.player::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--gutter);
+  background: url("../assets/logo.webp?v=griffin-fox") right center / auto 95% no-repeat;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: -1;
+}
+[dir="rtl"] .profile-head::before,
+[dir="rtl"] .player::before {
+  background-position: left center;
 }

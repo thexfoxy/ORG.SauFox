@@ -12,7 +12,7 @@ for (const work of works) {
   const path = `/works/${work.id}`;
   paths[work.id] = path;
   const html = template.replace('<head>', '<head>\n  <base href="/">')
-    .replace('<title>SauFox Entertainment</title>', `<title>${escape(work.title)} · SauFox Entertainment</title>\n  <link rel="canonical" href="https://saufoxentertainment.ir${path}">`);
+    .replace('<title>GRIFFIN FOX</title>', `<title>${escape(work.title)} · GRIFFIN FOX</title>\n  <link rel="canonical" href="https://saufoxentertainment.ir${path}">`);
   await mkdir(join(root, 'works'), { recursive: true });
   await writeFile(join(root, 'works', `${work.id}.html`), html);
 }

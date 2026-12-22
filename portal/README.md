@@ -1,4 +1,4 @@
-# SauFox customer portal
+# GRIFFIN FOX customer portal
 
 `portal.saufoxentertainment.ir`: a member's support tickets, orders and
 help, on its own subdomain. A static site (GitHub Pages) on the same
@@ -32,7 +32,7 @@ rule are shared with it.
 
 ## Signing in
 
-Members sign in on the main site only. "Sign in with your SauFox account"
+Members sign in on the main site only. "Sign in with your GRIFFIN FOX account"
 opens `saufoxentertainment.ir/portal-signin`, which (after the main site's
 login, if needed) asks the `library` Edge Function for a one-time sign-in
 (`launcher-token`, a magic-link token hash) and sends it here in the
