@@ -3272,10 +3272,6 @@ a.hero__panel {
   cursor: progress;
 }
 
-.doc__contact .doc__contact-wide {
-  grid-column: 1 / -1;
-}
-
 /* Contact details can be selected and copied (js/main.js allows it). */
 .selectable {
   -webkit-user-select: text;
@@ -3443,26 +3439,6 @@ a.hero__panel {
   border-radius: 4px;
 }
 
-.social-links {
-  display: flex;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.social-links a {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--surface-2);
-}
-
-.social-links svg {
-  width: 19px;
-  height: 19px;
-}
-
 .site-footer__bottom {
   max-width: 1440px;
   margin: 0 auto;
@@ -3553,8 +3529,6 @@ a.hero__panel {
 
 .doc__contact {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 12px;
   margin: 20px 0 0;
 }
 

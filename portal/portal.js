@@ -134,7 +134,7 @@ const FA = {
   "What can be refunded, and how.": "چه چیزی قابل بازگشت است و چطور.",
   Subscriptions: "اشتراک‌ها",
   "Iron, Gold and Titanium plans.": "اشتراک‌های آهن، طلا و تیتانیوم.",
-  "Other ways to reach us": "راه‌های دیگر تماس",
+  "Contact us": "تماس با ما",
   "Email": "ایمیل",
   Phone: "تلفن",
   "Language": "زبان",
@@ -1270,9 +1270,8 @@ views.help = async (view) => {
     ),
     h(
       "section.panel.contact",
-      h("h2", t("Other ways to reach us")),
-      h("p", h("span", t("Email")), h("a", { href: "mailto:saufoxentertainment@gmail.com", dir: "ltr" }, "saufoxentertainment@gmail.com")),
-      h("p", h("span", t("Phone")), h("a", { href: "tel:+985133409142", dir: "ltr" }, "+98 51 3340 9142"))
+      h("h2", t("Contact us")),
+      h("p", h("span", t("Email")), h("a", { href: "mailto:griffinfoxent.email.address@gmail.com", dir: "ltr" }, "griffinfoxent.email.address@gmail.com"))
     )
   );
 };

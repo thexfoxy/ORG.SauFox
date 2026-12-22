@@ -4,11 +4,12 @@
 // Sent through Resend when the secret RESEND_API_KEY is set, otherwise
 // through the studio's Gmail over SMTP (port 465) with SMTP_PASSWORD (the
 // Gmail app password); with both, Gmail is the fallback; with neither,
-// emails are skipped. SMTP_USER defaults to the studio address, which
-// also gets a copy of every order and receives replies.
+// emails are skipped. SMTP_USER selects the Gmail sender and the studio
+// inbox for internal order and ticket notifications.
 import nodemailer from "npm:nodemailer@6.9.16";
 
 const SITE = "https://saufoxentertainment.ir";
+const CONTACT_EMAIL = "griffinfoxent.email.address@gmail.com";
 export const STUDIO = Deno.env.get("SMTP_USER") || "saufoxentertainment@gmail.com";
 export const mailReady = () => Boolean(Deno.env.get("RESEND_API_KEY") || Deno.env.get("SMTP_PASSWORD"));
 
@@ -97,7 +98,7 @@ const page = (fa: string, en: string, action = "", footFa = "", footEn = "", her
       ${footFa ? `<p dir="rtl" style="margin:0;text-align:right;font-family:${FA_FONT};">${footFa}</p>` : ""}
       ${footEn ? `<p style="margin:6px 0 0;">${footEn}</p>` : ""}
       <p style="margin:14px 0 0;"><a href="${SITE}" style="color:#f2693d;text-decoration:none;">saufoxentertainment.ir</a>
-      &middot; <a href="mailto:${STUDIO}" style="color:#a3a6a9;text-decoration:none;">${STUDIO}</a></p>
+      &middot; <a href="mailto:${CONTACT_EMAIL}" style="color:#a3a6a9;text-decoration:none;">${CONTACT_EMAIL}</a></p>
     </td></tr>
   </table>
 </div></body></html>`;
@@ -479,7 +480,7 @@ type Mail = { to: string; subject: string; html: string; replyTo?: string };
 
 // Resend (resend.com), once RESEND_API_KEY is set: mail comes from the
 // site's own domain (MAIL_FROM, default orders@saufoxentertainment.ir),
-// which inboxes trust more. Replies still go to the studio's Gmail.
+// which inboxes trust more. Customer replies go to the public contact address.
 const viaResend = async (mail: Mail, idempotencyKey?: string) => {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -487,7 +488,7 @@ const viaResend = async (mail: Mail, idempotencyKey?: string) => {
     body: JSON.stringify({
       from: `GRIFFIN FOX <${Deno.env.get("MAIL_FROM") || "orders@saufoxentertainment.ir"}>`,
       to: [mail.to],
-      reply_to: mail.replyTo || STUDIO,
+      reply_to: mail.replyTo || CONTACT_EMAIL,
       subject: mail.subject,
       html: mail.html,
       text: plain(mail.html),
@@ -510,7 +511,7 @@ const viaGmail = async (mail: Mail) => {
     greetingTimeout: 15000,
     socketTimeout: 30000,
   });
-  await transport.sendMail({ from: { name: "GRIFFIN FOX", address: STUDIO }, text: plain(mail.html), ...mail });
+  await transport.sendMail({ from: { name: "GRIFFIN FOX", address: STUDIO }, text: plain(mail.html), ...mail, replyTo: mail.replyTo || CONTACT_EMAIL });
 };
 
 // Resend first when it's set up; if it refuses (say the domain isn't
