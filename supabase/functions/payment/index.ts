@@ -368,7 +368,7 @@ Deno.serve(async (req) => {
     if (!mailReady()) return reply({ error: "no_password" });
     const now = new Date().toISOString();
     const sample: Order = {
-      id: "test", number: 1000, title: "The CandleWood", amount_irr: 3130000, name: "SauFox", email: STUDIO,
+      id: "test", number: 1000, title: "The CandleWood", amount_irr: 3130000, name: "GRIFFIN FOX", email: STUDIO,
       phone: "09000000000", ref_id: "000000000000", card_pan: "6037-99**-****-0000", paid_at: now, created_at: now, test: true,
     };
     try {
@@ -466,7 +466,7 @@ Deno.serve(async (req) => {
       factorId: String(order.number),
       name: "",
       email: order.email || "",
-      description: `SauFox order ${order.number}: ${order.title}`.slice(0, 200),
+      description: `GRIFFIN FOX order ${order.number}: ${order.title}`.slice(0, 200),
     });
     if (!/^\d+$/.test(answer) || Number(answer) <= 0) {
       console.error("bitpay send", answer.slice(0, 200));

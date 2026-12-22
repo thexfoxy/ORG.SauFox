@@ -1,6 +1,6 @@
-# SauFox Entertainment
+# GRIFFIN FOX
 
-Website for SauFox Entertainment, a studio that releases games, animation,
+Website for GRIFFIN FOX, a studio that releases games, animation,
 short films, feature films and novels in physical and digital editions.
 
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a
@@ -120,10 +120,10 @@ opens nothing, and the pages clear it (`verifiedSession` in
 
 Supabase dashboard settings (Authentication):
 - Emails → SMTP settings: send from the studio's own address, so emails
-  come from SauFox and reach everyone (Supabase's built-in sender only
+  come from GRIFFIN FOX and reach everyone (Supabase's built-in sender only
   reaches the project team). With Gmail: host `smtp.gmail.com`, port 465,
   username `saufoxentertainment@gmail.com`, password a Google app password,
-  sender name `SauFox Entertainment`.
+  sender name `GRIFFIN FOX`.
 - Emails → Templates: paste `emails/confirm-signup.html` into "Confirm
   sign up", `emails/login-code.html` into "Magic link" and
   `emails/reset-password.html` into "Reset password", each with the
@@ -431,7 +431,7 @@ nobody can log in.
   the `hidden` and `reply` fields; admins can only hide a review or reply
   to it. `private.review_totals` keeps `works.review_count` and
   `works.review_sum` (visible rated reviews) up to date.
-- Work page, under the title: "SauFox rating ★ 8.4/10"
+- Work page, under the title: "GRIFFIN FOX rating ★ 8.4/10"
   with the number of ratings (1.2K), and "Your rating": ☆ Rate opens a box
   of ten stars; a rating needs no written review, can be changed, and
   "Remove rating" takes it off (a written review stays, without stars).
@@ -522,7 +522,7 @@ Migration `supabase/migrations/20261003120000_social_profiles_friends.sql`
   ways; a blocked person's request is answered "not found".
 - Review fixes in the same migration: profile pictures only from the
   site's own storage (an outside address would leak viewers' IPs),
-  usernames like SauFox / admin / support reserved for admins, at most 30
+  usernames like GRIFFIN FOX / admin / support reserved for admins, at most 30
   friend requests waiting.
 - Profile address: `/players/<username>`. There is no file per player:
   GitHub Pages serves `404.html` for it, which hands over to `user.html`

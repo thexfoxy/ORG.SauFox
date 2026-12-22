@@ -1,4 +1,4 @@
-// SauFox Entertainment — site scripts
+// GRIFFIN FOX — site scripts
 
 // Small wrapper around localStorage: it can throw (private windows, blocked
 // storage), and the site has to keep working when it does.
@@ -2815,7 +2815,7 @@ const signedInGoHome = async (user) => {
     return;
   }
   const user = session.user;
-  const fallbackName = (user.email || "").split("@")[0] || "SauFox fan";
+  const fallbackName = (user.email || "").split("@")[0] || "GRIFFIN FOX fan";
 
   page.querySelector('[data-profile="email"]').textContent = user.email;
   page.querySelector('[data-profile="since"]').textContent = dateText(user.created_at, { month: "long", year: "numeric" });
@@ -3077,7 +3077,7 @@ const signedInGoHome = async (user) => {
   if (!work) {
     page.querySelectorAll(":scope > section:not(.title-missing)").forEach((s) => (s.hidden = true));
     page.querySelector(".title-missing").hidden = false;
-    document.title = "Not found · SauFox Entertainment";
+    document.title = "Not found · GRIFFIN FOX";
     setMeta('meta[name="robots"]', "content", "noindex");
     return;
   }
@@ -3090,11 +3090,11 @@ const signedInGoHome = async (user) => {
     return node;
   };
 
-  document.title = `${work.title} · SauFox Entertainment`;
+  document.title = `${work.title} · GRIFFIN FOX`;
   pageMeta({
     path: workUrl(work.id),
-    title: `${work.title} · SauFox Entertainment`,
-    description: work.synopsis || `${work.title} — ${work.kind} by SauFox Entertainment.`,
+    title: `${work.title} · GRIFFIN FOX`,
+    description: work.synopsis || `${work.title} — ${work.kind} by GRIFFIN FOX.`,
     image: work.images[0],
   });
 
@@ -3548,7 +3548,7 @@ const scoreOf = (score, className = "score", whole = false) => {
   section.querySelector(".reviews__login span").textContent = released ? "to rate and review." : "to comment.";
   section.hidden = false;
 
-  // ---------- Beside the title, as on IMDb: the SauFox rating and yours ----------
+  // ---------- Beside the title, as on IMDb: the GRIFFIN FOX rating and yours ----------
   // "Your rating" opens a box of ten stars; rating needs no written review.
   let box = null;
   const showAverage = (score, count) => {
@@ -3669,7 +3669,7 @@ const scoreOf = (score, className = "score", whole = false) => {
     const average = make("a", "title-rating__item title-rating__average");
     average.href = "#reviews";
     average.hidden = true;
-    average.append(make("span", "title-rating__label", "SauFox rating"), make("span", "title-rating__value"));
+    average.append(make("span", "title-rating__label", "GRIFFIN FOX rating"), make("span", "title-rating__value"));
     const yours = make("div", "title-rating__item");
     const mine = make("button", "title-rating__mine");
     mine.type = "button";
@@ -3748,10 +3748,10 @@ const scoreOf = (score, className = "score", whole = false) => {
   const reviewItem = (review, mine) => {
     const item = make("li", mine ? "review review--mine" : "review");
     const avatar = make("img", "review__avatar");
-    avatar.src = review.author_avatar || "assets/avatar-default.svg";
+    avatar.src = review.author_avatar || "assets/avatar-default.webp";
     avatar.alt = "";
     avatar.loading = "lazy";
-    avatar.onerror = () => (avatar.src = "assets/avatar-default.svg");
+    avatar.onerror = () => (avatar.src = "assets/avatar-default.webp");
     const main = make("div", "review__main");
     const head = make("div", "review__head");
     const name = make("strong", "review__name", review.author_name || "Member");
@@ -3773,7 +3773,7 @@ const scoreOf = (score, className = "score", whole = false) => {
       const reply = make("div", "review__reply");
       const replyText = make("p", "", review.reply);
       replyText.dir = "auto";
-      reply.append(make("strong", "", "SauFox Entertainment"), replyText);
+      reply.append(make("strong", "", "GRIFFIN FOX"), replyText);
       main.append(reply);
     }
     if (mine && review.hidden) main.append(make("p", "review__note", "The studio has hidden this from others."));
@@ -4263,11 +4263,11 @@ const newsCard = (post, works) => {
       link.textContent = t(`See ${work.title}`);
       link.hidden = false;
     }
-    document.title = `${title} · ${t("SauFox Entertainment")}`;
+    document.title = `${title} · ${t("GRIFFIN FOX")}`;
     setMeta('meta[property="og:type"]', "content", "article");
     pageMeta({
       path: `/news.html?post=${encodeURIComponent(post.slug)}`,
-      title: `${title} · SauFox Entertainment`,
+      title: `${title} · GRIFFIN FOX`,
       description: newsField(post, "summary") || title,
       image: picture || undefined,
     });
@@ -4490,7 +4490,7 @@ const ticketThread = async (list, messages, when) => {
     ...messages.map((m) => {
       const item = make("li", m.staff ? "ticket-msg ticket-msg--staff" : "ticket-msg");
       const head = make("div", "ticket-msg__head");
-      const who = make("strong", "ticket-msg__who", m.staff ? "SauFox Entertainment" : m.author_name || "Member");
+      const who = make("strong", "ticket-msg__who", m.staff ? "GRIFFIN FOX" : m.author_name || "Member");
       who.translate = false;
       head.append(who);
       if (m.staff) head.append(make("span", "ticket-msg__tag", "Support"));
@@ -6377,7 +6377,7 @@ const ticketThread = async (list, messages, when) => {
     reply.rows = 2;
     reply.maxLength = 2000;
     reply.dir = "auto";
-    reply.placeholder = "Reply as SauFox Entertainment (optional)";
+    reply.placeholder = "Reply as GRIFFIN FOX (optional)";
     reply.value = review.reply || "";
     const note = make("span", "admin-order__note");
     const save = make("button", "admin-button", "Save reply");
@@ -6468,7 +6468,7 @@ const ticketThread = async (list, messages, when) => {
   };
   const TEAM_ERRORS = {
     SF020: "Only the owner can do this.",
-    SF021: "No SauFox account uses that email or name. Ask them to sign up on the site first.",
+    SF021: "No GRIFFIN FOX account uses that email or name. Ask them to sign up on the site first.",
     SF022: "They're already an admin.",
     SF023: "Not on the owner's account.",
     SF024: "Several accounts use that name. Use their email instead, or find them under Members.",
@@ -6574,10 +6574,10 @@ const ticketThread = async (list, messages, when) => {
   const memberRow = (m) => {
     const row = make("li", m.locked ? "admin-coupon admin-member is-off" : "admin-coupon admin-member");
     const face = make("img", "admin-member__face");
-    face.src = m.avatar_url || "assets/avatar-default.svg";
+    face.src = m.avatar_url || "assets/avatar-default.webp";
     face.alt = "";
     face.loading = "lazy";
-    face.onerror = () => (face.src = "assets/avatar-default.svg");
+    face.onerror = () => (face.src = "assets/avatar-default.webp");
     const main = make("div", "admin-coupon__main");
     const name = make("strong", "", m.name || m.email.split("@")[0]);
     name.dir = "auto";
@@ -7099,7 +7099,7 @@ const ticketThread = async (list, messages, when) => {
   let rials;
   let member = 0;
   if (plan) {
-    document.title = `Checkout · ${planName(plan.id)} · SauFox Entertainment`;
+    document.title = `Checkout · ${planName(plan.id)} · GRIFFIN FOX`;
     back.href = "index.html#plans";
     back.querySelector("span").textContent = "Back to plans";
     poster.replaceWith(Object.assign(document.createElement("span"), { className: `checkout-summary__plan is-${plan.id}`, textContent: planName(plan.id) }));
@@ -7143,7 +7143,7 @@ const ticketThread = async (list, messages, when) => {
       say(`Your ${planName(current.id)} plan already includes everything in ${planName(plan.id)}.`);
     }
   } else {
-    document.title = `Checkout · ${work.title} · SauFox Entertainment`;
+    document.title = `Checkout · ${work.title} · GRIFFIN FOX`;
     back.href = workUrl(work.id);
     if (work.images[0]) poster.src = work.images[0];
     else poster.hidden = true;
@@ -7339,7 +7339,7 @@ const ticketThread = async (list, messages, when) => {
   const { data: p, error } = await account.rpc("public_profile", { p_handle: handle });
   if (error) return say("Couldn't load this profile. Check your connection and try again.");
   if (!p) return say("No one has that username.");
-  document.title = `${p.handle} · SauFox Entertainment`;
+  document.title = `${p.handle} · GRIFFIN FOX`;
 
   const hours = (minutes) => num(Math.round(((minutes || 0) / 60) * 10) / 10, minutes % 60 ? 1 : 0);
   const ago = (iso) => {
@@ -7354,7 +7354,7 @@ const ticketThread = async (list, messages, when) => {
   if (p.online && !p.hidden) face.classList.add(p.playing ? "is-playing" : "is-online");
   const img = make("img");
   img.alt = "";
-  img.src = p.avatar_url || "assets/avatar-default.svg";
+  img.src = p.avatar_url || "assets/avatar-default.webp";
   face.append(img);
   const who = make("div", "player__who");
   const name = make("h1", "player__name", p.handle);
@@ -7384,7 +7384,7 @@ const ticketThread = async (list, messages, when) => {
   // Friends: ask from here when signed in; the rest happens in the launcher.
   const actions = make("div", "player__actions");
   if (p.relation === "self") {
-    actions.append(make("p", "player__hint", t("Edit your profile and find friends in the SauFox launcher.")));
+    actions.append(make("p", "player__hint", t("Edit your profile and find friends in the GRIFFIN FOX launcher.")));
   } else if (p.relation === "friend") {
     actions.append(make("span", "player__chip", t("Friends")));
   } else if (p.relation === "sent") {
@@ -7434,7 +7434,7 @@ const ticketThread = async (list, messages, when) => {
       const cover = make("img");
       cover.alt = "";
       cover.loading = "lazy";
-      cover.src = g.cover_url || "assets/logo.webp";
+      cover.src = g.cover_url || "assets/logo.webp?v=griffin-fox";
       const text = make("span", "player__game-text");
       const title = make("strong", "", g.title);
       title.translate = false;
@@ -7505,14 +7505,14 @@ const ticketThread = async (list, messages, when) => {
       actions: [["Log in", "/login.html", true], ["Back to home", "/index.html"]],
     },
     maintenance: {
-      mark: "SauFox",
+      mark: "GRIFFIN FOX",
       title: "We'll be right back",
       text: "We're making some improvements to the site. It'll be back shortly.",
       hint: "This page checks every minute and takes you back when the site is open.",
       actions: [],
     },
     offline: {
-      mark: "SauFox",
+      mark: "GRIFFIN FOX",
       title: "Can't reach our servers",
       text: "Check your internet connection. If it's working, our servers may be busy; we'll keep trying.",
       hint: "Trying again every 20 seconds…",
@@ -7532,7 +7532,7 @@ const ticketThread = async (list, messages, when) => {
   page.querySelector(".status__title").textContent = state.title;
   page.querySelector(".status__text").textContent = state.text;
   page.querySelector(".status__hint").textContent = state.hint || "";
-  document.title = `${state.title} · SauFox Entertainment`;
+  document.title = `${state.title} · GRIFFIN FOX`;
   const actions = page.querySelector(".status__actions");
   state.actions.forEach(([label, href, primary]) => {
     const link = document.createElement("a");
@@ -7572,7 +7572,7 @@ const ticketThread = async (list, messages, when) => {
   }
 })();
 
-// Launcher sign-in (launcher.html?port=…&state=…) — the SauFox launcher on
+// Launcher sign-in (launcher.html?port=…&state=…) — the GRIFFIN FOX launcher on
 // this computer opens this page in the browser. Once the member agrees,
 // the page sends them back to the launcher's local address with a one-time
 // sign-in (see the "library" Edge Function); the launcher makes its own
@@ -7588,7 +7588,7 @@ const ticketThread = async (list, messages, when) => {
   const port = Number(params.get("port"));
   const state = params.get("state") || "";
   if (!(Number.isInteger(port) && port >= 1024 && port <= 65535 && /^[A-Za-z0-9_-]{16,128}$/.test(state))) {
-    title.textContent = "This link isn't from the SauFox launcher";
+    title.textContent = "This link isn't from the GRIFFIN FOX launcher";
     text.textContent = "Open the launcher and choose Sign in there.";
     return;
   }
@@ -7596,7 +7596,7 @@ const ticketThread = async (list, messages, when) => {
   const session = await verifiedSession();
   if (!session) return goLogin();
 
-  title.textContent = "Sign in to the SauFox launcher?";
+  title.textContent = "Sign in to the GRIFFIN FOX launcher?";
   text.textContent = `The launcher on this computer will be signed in as ${session.user.email}. Only allow it if you just opened it yourself.`;
   const button = (label, primary) => {
     const b = document.createElement("button");

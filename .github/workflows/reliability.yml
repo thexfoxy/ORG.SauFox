@@ -17,8 +17,6 @@ jobs:
         options: >-
           --health-cmd pg_isready --health-interval 5s
           --health-timeout 5s --health-retries 10
-    env:
-      DATABASE_URL: postgres://postgres:test-only@localhost:5432/saufox_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +26,11 @@ jobs:
       - run: npm ci
       - run: node scripts/generate-work-pages.mjs
       - run: git diff --exit-code -- works js/work-paths.js
-      - run: npm test
+      - name: Run suites with isolated test databases
+        run: npm test
+      - name: Run transaction concurrency checks against PostgreSQL
+        env:
+          DATABASE_URL: postgres://postgres:test-only@localhost:5432/saufox_test
+        run: node --test tests/entitlements.test.mjs
       - run: npm run check:edge
       - run: node --check js/main.js
